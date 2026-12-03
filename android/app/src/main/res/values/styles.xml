@@ -1,10 +1,13 @@
 <resources>
+    <color name="study_surface_light">#F6F7FA</color>
+    <color name="study_surface_dark">#111520</color>
     <style name="PracticeLabTheme" parent="android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">#F6F7FA</item>
-        <item name="android:statusBarColor">#F6F7FA</item>
-        <item name="android:navigationBarColor">#F6F7FA</item>
+        <item name="android:windowBackground">@color/study_surface_light</item>
+        <item name="android:statusBarColor">@color/study_surface_light</item>
+        <item name="android:navigationBarColor">@color/study_surface_light</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
         <item name="android:colorAccent">#284AD7</item>
     </style>
 </resources>

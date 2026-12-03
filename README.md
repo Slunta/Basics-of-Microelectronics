@@ -10,6 +10,8 @@ Free-response practice for the Basics of Microelectronics course. The English qu
 
 The answer checker runs on the device. It uses question-specific concept patterns, common alternative phrasing, and numerical checks for selected MOSFET bias questions. It recognizes many paraphrases and can miss unfamiliar wording or subtle errors. Review the rubric when the automatic assessment is uncertain. Sketch prompts can be answered by describing their labels and relationships in text.
 
+Choose **System**, **Light**, or **Dark** in the **Theme** menu. The choice is saved on the device.
+
 ## Web
 
 Use a static server to open the ES modules from `dist/`.

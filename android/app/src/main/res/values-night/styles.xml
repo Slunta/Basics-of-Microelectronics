@@ -1,0 +1,11 @@
+<resources>
+    <style name="PracticeLabTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/study_surface_dark</item>
+        <item name="android:statusBarColor">@color/study_surface_dark</item>
+        <item name="android:navigationBarColor">@color/study_surface_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:colorAccent">#B3C2FF</item>
+    </style>
+</resources>

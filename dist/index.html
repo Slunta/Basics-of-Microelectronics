@@ -7,6 +7,7 @@
   <meta name="description" content="Study microelectronics with free-response questions, mock exams, and progress tracking.">
   <title>Basics of Microelectronics</title>
   <link rel="icon" href="icon.png">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.mjs"></script>
 </head>
@@ -25,6 +26,14 @@
         <a href="#bank" data-page="bank">Questions</a>
         <a href="#progress" data-page="progress">Progress</a>
       </nav>
+      <label class="theme-control">
+        <span>Theme</span>
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
     </div>
   </header>
   <main id="main" class="shell" tabindex="-1"></main>
