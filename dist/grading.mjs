@@ -125,9 +125,13 @@ export function grade(question, response) {
     return { status: 'blank', score: 0, criteria: question.criteria.map(({ label }) => ({ label, met: false })) };
   }
   const evidence = numericEvidence(question, text);
+  const selectedChoice = text.match(/^(?:option\s+)?([a-e])[.)]?$/)?.[1];
   const criteria = question.criteria.map(({ label, matches: accepted, conflicts }, index) => {
     const conflict = matches(text, conflicts, { local: true });
-    const met = !conflict && (evidence[index] ?? matches(text, accepted));
+    const matched = question.choice && selectedChoice
+      ? question.choice === selectedChoice
+      : evidence[index] ?? matches(text, accepted);
+    const met = !conflict && matched;
     return { label, met, conflict };
   });
   const found = criteria.filter(({ met }) => met).length;

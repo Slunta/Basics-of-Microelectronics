@@ -60,7 +60,7 @@ function dateLabel(value) {
 }
 
 function originLabel(question) {
-  return question.sources.map((key) => sources[key]).join(' · ');
+  return `${sources[question.sources[0]]} · Question ${question.ref}`;
 }
 
 function statusLabel(status) {
@@ -124,7 +124,7 @@ function overview() {
   const { checked, understood } = statistics();
   const practiceLabel = state.practice && !state.practice.done ? 'Resume practice' : 'Start practice';
   const examLabel = state.exam && !state.exam.done ? 'Resume exam' : 'Set up an exam';
-  const extraCount = questions.filter((q) => !q.sources.includes('qa')).length;
+  const examCount = questions.filter((q) => !q.sources.includes('qa')).length;
   return `<section class="hero">
     <div class="hero-copy">
       <h1>Basics of<br>Microelectronics</h1>
@@ -156,7 +156,7 @@ function overview() {
     <section>
       <div class="section-title"><h2>Topic progress</h2><a href="#progress">View progress</a></div>
       <div class="card topic-list">${topicRows()}</div>
-      <p class="source-note">${extraCount} additional questions drawn from ${examSources.length} past exams.</p>
+      <p class="source-note">${examCount} questions from ${examSources.length} past exams.</p>
     </section>
   </div>`;
 }
@@ -171,7 +171,7 @@ function setup(mode) {
     <form id="setup-form" data-mode="${mode}">
       <div class="form-grid">
         <label>Topic<select name="topic"><option value="all">All topics</option>${topicOptions()}</select></label>
-        <label>Source<select name="source"><option value="all">All sources</option><option value="extra">Past-exam additions only</option>${sourceOptions()}</select></label>
+        <label>Source<select name="source"><option value="all">All sources</option><option value="extra">Past exams only</option>${sourceOptions()}</select></label>
         <label>Number of questions<select name="count">
           <option value="5">5</option><option value="10" ${practice ? '' : 'selected'}>10</option>
           <option value="20">20</option><option value="all" ${practice ? 'selected' : ''}>All available</option>
@@ -214,6 +214,25 @@ function inspectResult(question, result, mode) {
   </div>`;
 }
 
+function renderPrompt(question) {
+  const image = question.promptImage;
+  const visual = image ? `<figure class="prompt-figure">
+    <a href="${escape(image.src)}" aria-label="Open full-size source figure: ${escape(image.alt)}">
+      <img src="${escape(image.src)}" alt="${escape(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async">
+    </a>
+  </figure>` : '';
+  const context = question.context ? `<details class="prompt-context">
+    <summary>Source question ${escape(question.context.ref)}</summary>
+    <p class="prompt">${escape(question.context.prompt)}</p>
+  </details>` : '';
+  if (question.imageAfterLead) {
+    const lineBreak = question.prompt.indexOf('\n');
+    return `<p class="prompt">${escape(question.prompt.slice(0, lineBreak))}</p>
+      ${visual}<p class="prompt">${escape(question.prompt.slice(lineBreak + 1))}</p>${context}`;
+  }
+  return `<p class="prompt">${escape(question.prompt)}</p>${visual}${context}`;
+}
+
 function activeSession(mode, session) {
   const question = byId[session.ids[session.index]];
   const practice = mode === 'practice';
@@ -229,8 +248,8 @@ function activeSession(mode, session) {
   <article class="card question">
     <div class="question-meta"><span class="topic-tag ${question.topic}">${topics[question.topic]}</span><span>${escape(originLabel(question))}</span></div>
     <h2>${escape(question.title)}</h2>
-    <p class="prompt">${escape(question.prompt)}</p>
-    ${question.sketch ? '<p class="help">Describe the labels and relationships in words. You can compare a paper sketch yourself.</p>' : ''}
+    ${renderPrompt(question)}
+    ${question.sketch ? '<p class="help">You can sketch on paper and enter your labels and explanation here for written feedback.</p>' : ''}
     <form id="answer-form" data-mode="${mode}">
       <label for="response">Your answer</label>
       <textarea id="response" name="response" rows="6" maxlength="${MAX_ANSWER}" placeholder="Write the explanation in your own words…" ${result ? 'readonly' : ''}>${escape(value)}</textarea>
@@ -259,7 +278,7 @@ function summary(mode, session) {
   <h2 class="review-heading">Review responses</h2>
   <div class="review-stack">${evaluated.map(([question, result]) => `<details class="card review-item">
     <summary><span>${escape(question.title)}</span><span class="result-badge ${result.status}">${statusLabel(result.status)}</span></summary>
-    <div class="review-body"><p class="prompt">${escape(question.prompt)}</p><h3>Your answer</h3>
+    <div class="review-body"><p class="help">${escape(originLabel(question))}</p>${renderPrompt(question)}<h3>Your answer</h3>
       <p class="submitted-response">${escape(session.answers[question.id] || 'No response submitted.')}</p>
       ${inspectResult(question, result, mode)}
     </div>
@@ -273,11 +292,11 @@ function renderMode(mode) {
 }
 
 function questionBank() {
-  return `${sectionHeader('Question bank', `Browse all ${questions.length} prompts and their model answers.`)}
+  return `${sectionHeader('Question bank', `Browse all ${questions.length} original prompts and their model answers.`)}
   <div class="card filters" id="bank-filters">
     <label>Search<input type="search" id="bank-search" placeholder="Search questions or concepts" value="${escape(bankFilter.query)}"></label>
     <label>Topic<select id="bank-topic"><option value="all">All topics</option>${topicOptions()}</select></label>
-    <label>Source<select id="bank-source"><option value="all">All sources</option><option value="extra">Past-exam additions only</option>${sourceOptions()}</select></label>
+    <label>Source<select id="bank-source"><option value="all">All sources</option><option value="extra">Past exams only</option>${sourceOptions()}</select></label>
   </div>
   <div id="bank-results"></div>`;
 }
@@ -305,11 +324,11 @@ function renderBankResults() {
     [q.title, q.prompt, q.answer, topics[q.topic]].some((field) => field.toLowerCase().includes(query)));
   container.innerHTML = `<p class="help" role="status">${found.length} ${found.length === 1 ? 'question' : 'questions'}</p>
   <div class="review-stack">${found.map((question) => `<details class="card review-item" data-question="${question.id}" ${selectedQuestion === question.id ? 'open' : ''}>
-    <summary><span>${escape(question.title)}</span><span class="topic-tag ${question.topic}">${topics[question.topic]}</span></summary>
+    <summary><span>${escape(question.title)}<small class="bank-source">${escape(originLabel(question))}</small></span><span class="topic-tag ${question.topic}">${topics[question.topic]}</span></summary>
     <div class="review-body">
-      <p class="help">${escape(originLabel(question))}</p><p class="prompt">${escape(question.prompt)}</p>
+      ${renderPrompt(question)}
       <h3>Model answer</h3><p>${escape(question.answer)}</p>
-      ${renderStudyFigures(question.id)}
+      ${renderStudyFigures(question.studyFigureKey)}
       ${button('Practice this question', 'practice-one', 'secondary', `data-id="${question.id}"`)}
     </div>
   </details>`).join('')}</div>`;

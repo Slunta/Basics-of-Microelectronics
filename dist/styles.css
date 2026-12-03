@@ -266,12 +266,16 @@ summary { cursor: pointer; }
 .review-body > .help { margin: 0 0 .35rem; }
 .review-body > h3 { margin-top: .9rem; }
 .review-body > .button { margin-top: .75rem; }
+.bank-source { display: block; color: var(--muted); font-size: .81rem; font-weight: 500; }
+.prompt-figure { margin: .65rem 0; max-width: 24rem; }
+.prompt-context { max-width: 77ch; border: 1px solid var(--line); border-radius: 9px; padding: .6rem .8rem; margin-top: .7rem; }
+.prompt-context .prompt { margin-top: .45rem; }
 .study-figures { margin-top: 1.15rem; }
 .study-figures h4 { margin: 0 0 .55rem; font-size: 1rem; }
 .study-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .85rem; }
 .study-figure { margin: 0; max-width: 50rem; min-width: 0; }
-.study-figure > a { display: block; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #fff; }
-.study-figure img { display: block; max-width: 100%; width: auto; height: auto; }
+.study-figure > a, .prompt-figure > a { display: block; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #fff; }
+.study-figure img, .prompt-figure img { display: block; max-width: 100%; width: auto; height: auto; }
 .study-figure figcaption { margin-top: .45rem; color: var(--ink); font-size: .92rem; }
 .study-figure figcaption span { display: block; margin-top: .28rem; color: var(--muted); font-size: .85rem; }
 .submitted-response { white-space: pre-wrap; overflow-wrap: anywhere; }

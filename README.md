@@ -1,6 +1,6 @@
 # Basics of Microelectronics
 
-Free-response practice for the Basics of Microelectronics course. The English question bank contains 80 study prompts derived from BOM Q&A and the exams dated 25 January 2022, 30 January 2026, 17 April 2026, and 9 October 2026. Overlapping prompts were combined, and the bank identifies each prompt’s sources. Twenty questions add material that was absent from BOM Q&A.
+Free-response practice for the Basics of Microelectronics course. The question bank contains 116 original prompts from BOM Q&A and the exams dated 25 January 2022, 30 January 2026, 17 April 2026, and 9 October 2026. Each entry identifies the source question number and includes any figure or equation supplied with the prompt.
 
 ## Study modes
 

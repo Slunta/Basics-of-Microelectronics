@@ -36,6 +36,7 @@ public final class MainActivity extends Activity {
         types.put("styles.css", "text/css");
         types.put("theme.js", "text/javascript");
         types.put("questions.mjs", "text/javascript");
+        types.put("original-prompts.mjs", "text/javascript");
         types.put("grading.mjs", "text/javascript");
         types.put("study-figures.mjs", "text/javascript");
         types.put("app.mjs", "text/javascript");
