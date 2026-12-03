@@ -21,11 +21,13 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Collections;
+import java.util.regex.Pattern;
 
 public final class MainActivity extends Activity {
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String HOME = "https://" + APP_HOST + "/index.html";
     private static final String THEME_PREFERENCE = "theme";
+    private static final Pattern STUDY_FIGURE = Pattern.compile("figures/[a-z0-9-]+[.]webp");
     private static final Map<String, String> MIME_TYPES;
 
     static {
@@ -35,6 +37,7 @@ public final class MainActivity extends Activity {
         types.put("theme.js", "text/javascript");
         types.put("questions.mjs", "text/javascript");
         types.put("grading.mjs", "text/javascript");
+        types.put("study-figures.mjs", "text/javascript");
         types.put("app.mjs", "text/javascript");
         types.put("icon.png", "image/png");
         MIME_TYPES = Collections.unmodifiableMap(types);
@@ -70,14 +73,17 @@ public final class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
-                String file = url.getLastPathSegment();
-                if (isLocal(url) && file != null && MIME_TYPES.containsKey(file)
-                        && ("/" + file).equals(url.getPath())) {
-                    try {
-                        return new WebResourceResponse(MIME_TYPES.get(file),
-                                file.endsWith(".png") ? null : "UTF-8", getAssets().open(file));
-                    } catch (IOException ignored) {
-                        // Return an offline 404 if a packaged asset is missing.
+                String path = url.getPath();
+                if (isLocal(url) && path != null && path.startsWith("/")) {
+                    String file = path.substring(1);
+                    String mimeType = STUDY_FIGURE.matcher(file).matches() ? "image/webp" : MIME_TYPES.get(file);
+                    if (mimeType != null) {
+                        try {
+                            String encoding = mimeType.startsWith("image/") ? null : "UTF-8";
+                            return new WebResourceResponse(mimeType, encoding, getAssets().open(file));
+                        } catch (IOException ignored) {
+                            // Return an offline 404 if a packaged asset is missing.
+                        }
                     }
                 }
                 return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found",

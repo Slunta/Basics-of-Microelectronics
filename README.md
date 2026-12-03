@@ -6,7 +6,7 @@ Free-response practice for the Basics of Microelectronics course. The English qu
 
 - **Practice** shuffles a chosen question set and checks one written response at a time. Feedback shows the question’s rubric and model answer. Compare uncertain results against the rubric and mark the question as understood when appropriate.
 - **Exam mode** shuffles a chosen question set and locks each response on submission. Feedback and an estimated rubric score appear after the final question. Each question is worth one point with proportional partial credit.
-- **Question bank** supports searches by topic and source. **Progress** tracks checked questions, demonstrated or self-reviewed mastery, and exam scores. Sessions and progress persist in local storage on the device.
+- **Question bank** supports searches by topic and source. Sketch questions include study diagrams credited to their TU Graz lecture slides. **Progress** tracks checked questions, demonstrated or self-reviewed mastery, and exam scores. Sessions and progress persist in local storage on the device.
 
 The answer checker runs on the device. It uses question-specific concept patterns, common alternative phrasing, and numerical checks for selected MOSFET bias questions. It recognizes many paraphrases and can miss unfamiliar wording or subtle errors. Review the rubric when the automatic assessment is uncertain. Sketch prompts can be answered by describing their labels and relationships in text.
 

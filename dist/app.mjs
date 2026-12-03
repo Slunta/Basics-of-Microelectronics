@@ -1,5 +1,6 @@
 import { questions, topics, sources } from './questions.mjs';
 import { grade, shuffle } from './grading.mjs';
+import { studyFigures } from './study-figures.mjs';
 
 const VERSION = 1;
 const STORAGE = 'microelectronics-study-v1';
@@ -281,6 +282,21 @@ function questionBank() {
   <div id="bank-results"></div>`;
 }
 
+function renderStudyFigures(questionId) {
+  const figures = studyFigures[questionId];
+  if (!figures) return '';
+
+  return `<section class="study-figures" aria-label="Reference diagrams">
+    <h4>Reference diagrams</h4>
+    <div class="study-figure-grid">${figures.map((figure) => `<figure class="study-figure">
+      <a href="${escape(figure.src)}" aria-label="Open full-size diagram: ${escape(figure.alt)}">
+        <img src="${escape(figure.src)}" alt="${escape(figure.alt)}" width="${figure.width}" height="${figure.height}" loading="lazy" decoding="async">
+      </a>
+      <figcaption>${escape(figure.note)}<span>${escape(figure.source)}</span></figcaption>
+    </figure>`).join('')}</div>
+  </section>`;
+}
+
 function renderBankResults() {
   const container = main.querySelector('#bank-results');
   if (!container) return;
@@ -293,6 +309,7 @@ function renderBankResults() {
     <div class="review-body">
       <p class="help">${escape(originLabel(question))}</p><p class="prompt">${escape(question.prompt)}</p>
       <h3>Model answer</h3><p>${escape(question.answer)}</p>
+      ${renderStudyFigures(question.id)}
       ${button('Practice this question', 'practice-one', 'secondary', `data-id="${question.id}"`)}
     </div>
   </details>`).join('')}</div>`;
